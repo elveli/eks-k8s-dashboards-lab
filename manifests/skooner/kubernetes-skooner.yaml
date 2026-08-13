@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: skooner-sa
+  namespace: skooner
+  labels:
+    app.kubernetes.io/name: skooner
+    app.kubernetes.io/part-of: eks-k8s-dashboards-lab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: skooner-sa
+  labels:
+    app.kubernetes.io/name: skooner
+    app.kubernetes.io/part-of: eks-k8s-dashboards-lab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: skooner-sa
+    namespace: skooner
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: skooner
+  namespace: skooner
+  labels:
+    app.kubernetes.io/name: skooner
+    app.kubernetes.io/part-of: eks-k8s-dashboards-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: skooner
+  template:
+    metadata:
+      labels:
+        k8s-app: skooner
+        app.kubernetes.io/name: skooner
+        app.kubernetes.io/part-of: eks-k8s-dashboards-lab
+    spec:
+      serviceAccountName: skooner-sa
+      containers:
+        - name: skooner
+          # Pinned by digest, not the floating :stable tag - the upstream repo
+          # has had no commits since 2024-06-30 and publishes no version tags,
+          # so a digest is the only real pin available.
+          image: ghcr.io/skooner-k8s/skooner@sha256:60c1562e4d51bb3bb1b6e0a9bee786c9a473d9ccb1432e93a14908a81b882433
+          ports:
+            - containerPort: 4654
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              scheme: HTTP
+              path: /
+              port: 4654
+            initialDelaySeconds: 30
+            timeoutSeconds: 30
+      nodeSelector:
+        "kubernetes.io/os": linux

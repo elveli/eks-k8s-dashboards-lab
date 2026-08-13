@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and adjust as needed.
+# terraform.tfvars itself is gitignored - keep anything personal out of git.
+
+aws_region   = "us-west-2"
+cluster_name = "dashlab"
+
+node_instance_types = ["t3.medium"]
+node_min_size       = 1
+node_max_size       = 4
+node_desired_size   = 2
+
+enable_chaos_workloads = true
+enable_ingress          = false
