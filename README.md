@@ -550,75 +550,75 @@ namespace's intentional failures (`BackOff`, `FailedScheduling`,
 `ImagePullBackOff`) alongside one real one - the `demo` frontend's HPA
 failing to fetch CPU metrics before `metrics-server` finished warming up:
 
-<a href="docs/images/main.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/main.jpg" alt="Headlamp cluster overview" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/main.jpg"><img src="docs/images/main.jpg" alt="Headlamp cluster overview" width="100%"></a>
 
 **Map**, grouped by namespace and filtered to `Status: Error or Warning` -
 the `demo-broken` namespace's pods are flagged, everything else is clean:
 
-<a href="docs/images/map.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/map.jpg" alt="Headlamp map view grouped by namespace" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/map.jpg"><img src="docs/images/map.jpg" alt="Headlamp map view grouped by namespace" width="100%"></a>
 
 **Nodes** - the two `t3.medium` SPOT nodes, and a detail panel for one of
 them showing uptime, CPU/memory/pod/ephemeral-storage usage, and its
 EKS/topology labels (`eks.amazonaws.com/capacityType: SPOT`, AZ, instance
 type):
 
-<a href="docs/images/node.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/node.jpg" alt="Headlamp node detail panel" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/node.jpg"><img src="docs/images/node.jpg" alt="Headlamp node detail panel" width="100%"></a>
 
 **Workloads overview** - the health rollup (pods, deployments, statefulsets,
 daemonsets, replicasets, jobs, cronjobs) that surfaces `demo-broken`'s impact
 on the pod success rate, with the full workload table beneath it:
 
-<a href="docs/images/workloads.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/workloads.jpg" alt="Headlamp workloads overview" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/workloads.jpg"><img src="docs/images/workloads.jpg" alt="Headlamp workloads overview" width="100%"></a>
 
 **Pods** - all 30 pods in the lab, including completed `heartbeat` CronJob
 runs in `demo-batch` and the `redis-0` StatefulSet pod:
 
-<a href="docs/images/pods.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/pods.jpg" alt="Headlamp pods list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/pods.jpg"><img src="docs/images/pods.jpg" alt="Headlamp pods list" width="100%"></a>
 
 **Deployments** - `headlamp`, `radar`, and `skooner` themselves alongside the
 `demo` app tier (`frontend`, `backend`, `load-generator`) and cluster
 add-ons (`ebs-csi-controller`, `metrics-server`, `coredns`):
 
-<a href="docs/images/deployments.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/deployments.jpg" alt="Headlamp deployments list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/deployments.jpg"><img src="docs/images/deployments.jpg" alt="Headlamp deployments list" width="100%"></a>
 
 **Services** - ClusterIPs and label selectors for all three dashboards plus
 the `demo` namespace's `frontend`/`backend`/`redis` services:
 
-<a href="docs/images/services.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/services.jpg" alt="Headlamp services list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/services.jpg"><img src="docs/images/services.jpg" alt="Headlamp services list" width="100%"></a>
 
 **Endpoints** - resolved pod addresses backing each service:
 
-<a href="docs/images/endpoints.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/endpoints.jpg" alt="Headlamp endpoints list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/endpoints.jpg"><img src="docs/images/endpoints.jpg" alt="Headlamp endpoints list" width="100%"></a>
 
 **Custom Resources** - CRDs installed by the VPC CNI / EKS networking
 add-ons (`ENIConfig`, `SecurityGroupPolicy`, `ClusterNetworkPolicy`, etc.),
 not anything this lab defines itself:
 
-<a href="docs/images/custom-resources.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/custom-resources.jpg" alt="Headlamp custom resources list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/custom-resources.jpg"><img src="docs/images/custom-resources.jpg" alt="Headlamp custom resources list" width="100%"></a>
 
 **Service Accounts** - one per workload, plus the `default` SA Kubernetes
 creates in every namespace:
 
-<a href="docs/images/service-accounts.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/service-accounts.jpg" alt="Headlamp service accounts list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/service-accounts.jpg"><img src="docs/images/service-accounts.jpg" alt="Headlamp service accounts list" width="100%"></a>
 
 **Roles & ClusterRoles** - EBS CSI, CoreDNS, metrics-server, and VPC CNI
 system roles. The `cluster-admin` ClusterRole each dashboard binds to (see
 [RBAC scope](#rbac-scope)) doesn't show up as its own entry here since it's
 built into every cluster, not something this lab creates:
 
-<a href="docs/images/roles.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/roles.jpg" alt="Headlamp roles list" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/roles.jpg"><img src="docs/images/roles.jpg" alt="Headlamp roles list" width="100%"></a>
 
 **Pod detail: `redis-0`** - labels, the owning `StatefulSet`, node
 placement, and the default `NoExecute` tolerations Kubernetes adds
 automatically (300s grace period before eviction on node loss):
 
-<a href="docs/images/redis-pod.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/redis-pod.jpg" alt="Headlamp redis-0 pod detail panel" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/redis-pod.jpg"><img src="docs/images/redis-pod.jpg" alt="Headlamp redis-0 pod detail panel" width="100%"></a>
 
 **Namespace detail: `demo`** - no ResourceQuota or LimitRange set, and the
 five running pods (`redis-0`, `backend`, two `frontend` replicas,
 `load-generator`) with live CPU/memory:
 
-<a href="docs/images/namespace-pods.jpg" target="_blank" rel="noopener noreferrer"><img src="docs/images/namespace-pods.jpg" alt="Headlamp demo namespace detail panel" width="100%"></a>
+<a href="https://github.com/elveli/eks-k8s-dashboards-lab/blob/master/docs/images/namespace-pods.jpg"><img src="docs/images/namespace-pods.jpg" alt="Headlamp demo namespace detail panel" width="100%"></a>
 
 ### Skooner and Radar
 
