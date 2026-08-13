@@ -363,6 +363,128 @@ first and set `storage_class_name` accordingly if Redis's PVC stays Pending.
 | `make inventory` | List this lab's tagged AWS resources (NAT/EIP/EBS/LB/VPC) - confirms `make destroy` left nothing billable |
 | `make destroy ENV=aws\|local` | Tear down that target (default `ENV=local`, or whatever `make env` last set) |
 
+## Sample output
+
+`make status`, `make ports`, `make context`, and `make inventory` against a
+live `make up-aws` run - nodes, pods per lab namespace, HPA state, active
+port-forwards, and the AWS resources `make inventory` checks for after a
+`make destroy`:
+
+```
+$ make status
+==> Context: dashlab
+
+==> Nodes:
+NAME                                         STATUS   ROLES    AGE   VERSION               INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                           CONTAINER-RUNTIME
+ip-10-42-11-148.us-west-2.compute.internal   Ready    <none>   28m   v1.36.2-eks-254016e   10.42.11.148   <none>        Amazon Linux 2023.12.20260803   6.18.39-79.141.amzn2023.x86_64 (amd64)   containerd://2.2.5+unknown
+ip-10-42-29-111.us-west-2.compute.internal   Ready    <none>   28m   v1.36.2-eks-254016e   10.42.29.111   <none>        Amazon Linux 2023.12.20260803   6.18.39-79.141.amzn2023.x86_64 (amd64)   containerd://2.2.5+unknown
+
+==> Pods in headlamp:
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE                                         NOMINATED NODE   READINESS GATES
+headlamp-5cbbd68c9c-t8lz4   1/1     Running   0          29m   10.42.4.82   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+
+==> Pods in skooner:
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE                                         NOMINATED NODE   READINESS GATES
+skooner-657649cc8c-78dpx   1/1     Running   0          30m   10.42.1.76   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+
+==> Pods in radar:
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE                                         NOMINATED NODE   READINESS GATES
+radar-6d79d4cdd7-fkvzh   1/1     Running   0          29m   10.42.0.76   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+
+==> Pods in demo:
+NAME                             READY   STATUS    RESTARTS   AGE   IP            NODE                                         NOMINATED NODE   READINESS GATES
+backend-84f7665f47-jclk6         1/1     Running   0          30m   10.42.4.0     ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+frontend-5f9fc7dd5d-k9wrs        1/1     Running   0          30m   10.42.14.45   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+frontend-5f9fc7dd5d-tvqvk        1/1     Running   0          30m   10.42.12.97   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+load-generator-f94c4684b-xc52c   1/1     Running   0          30m   10.42.3.82    ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+redis-0                          1/1     Running   0          27m   10.42.24.57   ip-10-42-29-111.us-west-2.compute.internal   <none>           <none>
+
+==> Pods in demo-broken:
+NAME                    READY   STATUS             RESTARTS         AGE   IP            NODE                                         NOMINATED NODE   READINESS GATES
+crashloop-demo          0/1     Error              10 (6m50s ago)   30m   10.42.0.211   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+imagepull-demo          0/1     ImagePullBackOff   0                30m   10.42.13.96   ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+latest-no-limits-demo   1/1     Running            0                30m   10.42.3.6     ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+unschedulable-demo      0/1     Pending            0                30m   <none>        <none>                                       <none>           <none>
+
+==> Pods in demo-batch:
+NAME                       READY   STATUS      RESTARTS   AGE     IP            NODE                                         NOMINATED NODE   READINESS GATES
+heartbeat-29777160-9tszf   0/1     Completed   0          8m35s   10.42.18.65   ip-10-42-29-111.us-west-2.compute.internal   <none>           <none>
+heartbeat-29777162-2hwgl   0/1     Completed   0          6m35s   10.42.18.65   ip-10-42-29-111.us-west-2.compute.internal   <none>           <none>
+heartbeat-29777164-4qq4r   0/1     Completed   0          4m35s   10.42.18.65   ip-10-42-29-111.us-west-2.compute.internal   <none>           <none>
+heartbeat-29777166-cg6dk   0/1     Completed   0          2m35s   10.42.18.65   ip-10-42-29-111.us-west-2.compute.internal   <none>           <none>
+heartbeat-29777168-z4rcf   0/1     Completed   0          35s     10.42.18.65   ip-10-42-29-111.us-west-2.compute.internal   <none>           <none>
+one-shot-task-2pnmn        0/1     Completed   0          30m     10.42.0.12    ip-10-42-11-148.us-west-2.compute.internal   <none>           <none>
+
+==> HPA:
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+frontend   Deployment/frontend   cpu: 6%/50%   2         6         2          28m
+
+$ make ports
+Headlamp  http://localhost:8081  (make dash-headlamp)
+Skooner   http://localhost:8082  (make dash-skooner)
+Radar     http://localhost:9280  (make dash-radar)
+
+Currently running:
+user             31481   0.0  0.1 36655988  41268 s002  S+    6:45AM   0:02.22 kubectl -n headlamp port-forward svc/headlamp 8081:80
+
+$ make context
+Switched to context "dashlab".
+Current context: dashlab
+
+$ make inventory
+==> Region: us-west-2 | cluster name: dashlab | filtering by tag Project=eks-k8s-dashboards-lab
+
+==> EKS cluster:
+----------------------------------
+|         DescribeCluster        |
++---------+----------+-----------+
+|  name   | status   |  version  |
++---------+----------+-----------+
+|  dashlab|  ACTIVE  |  1.36     |
++---------+----------+-----------+
+
+==> NAT gateways (available/pending):
+-----------------------------------------------------------------
+|                      DescribeNatGateways                      |
++------------------------+------------+-------------------------+
+|           ID           |   State    |          VpcId          |
++------------------------+------------+-------------------------+
+|  nat-09da0f68e3fce4ec1 |  available |  vpc-054489eda0556e3df  |
++------------------------+------------+-------------------------+
+
+==> Elastic IPs:
+--------------------------------------------------------------------------------
+|                               DescribeAddresses                              |
++-----------------------------+------------------------------+-----------------+
+|        AllocationId         |        AssociationId         |       IP        |
++-----------------------------+------------------------------+-----------------+
+|  eipalloc-0180314ff6b85a6f6 |  eipassoc-0924ea64fa341ac97  |  54.187.247.101 |
++-----------------------------+------------------------------+-----------------+
+
+==> EBS volumes (this lab's PVCs, by kubernetes.io/cluster/dashlab tag):
+-----------------------------------------------------
+|                  DescribeVolumes                  |
++------------------------+-------+---------+--------+
+|           ID           | Size  |  State  | Type   |
++------------------------+-------+---------+--------+
+|  vol-00cce2a0a05992054 |  1    |  in-use |  gp3   |
++------------------------+-------+---------+--------+
+
+==> Load balancers:
+
+==> VPCs:
+--------------------------------------------------------
+|                     DescribeVpcs                     |
++---------------+-------------------------+------------+
+|     CIDR      |           ID            |   State    |
++---------------+-------------------------+------------+
+|  10.42.0.0/16 |  vpc-054489eda0556e3df  |  available |
++---------------+-------------------------+------------+
+
+==> If everything above is empty, nothing from this lab is billable in us-west-2.
+==> (A KMS key for the EKS cluster's envelope encryption goes into ~30-day pending-deletion, not immediate deletion - that's expected and has no ongoing charge beyond the key itself, which AWS does not bill for while pending deletion.)
+```
+
 ## Known limitations
 
 - **Skooner is unmaintained upstream** (no commits since 2024-06-30, no
@@ -397,9 +519,86 @@ first and set `storage_class_name` accordingly if Redis's PVC stays Pending.
 
 ## Screenshots
 
-_(placeholder - add screenshots of each dashboard's view of the `demo`
-namespace here once `make up-local` has been run once)_
+### Headlamp
 
-- Headlamp: cluster overview, `demo` namespace resource list
-- Skooner: `demo` namespace real-time view
-- Radar: `demo` topology view, `demo-broken` cluster audit findings
+Captured against a live `make up-aws` run.
+
+**Overview** - cluster-wide CPU/memory/pod/node usage, plus a live events
+feed filtered to warnings-only (47), dominated by the `demo-broken`
+namespace's intentional failures (`BackOff`, `FailedScheduling`,
+`ImagePullBackOff`) alongside one real one - the `demo` frontend's HPA
+failing to fetch CPU metrics before `metrics-server` finished warming up:
+
+![Headlamp cluster overview](docs/images/main.jpg)
+
+**Map**, grouped by namespace and filtered to `Status: Error or Warning` -
+the `demo-broken` namespace's pods are flagged, everything else is clean:
+
+![Headlamp map view grouped by namespace](docs/images/map.jpg)
+
+**Nodes** - the two `t3.medium` SPOT nodes, and a detail panel for one of
+them showing uptime, CPU/memory/pod/ephemeral-storage usage, and its
+EKS/topology labels (`eks.amazonaws.com/capacityType: SPOT`, AZ, instance
+type):
+
+![Headlamp node detail panel](docs/images/node.jpg)
+
+**Workloads overview** - the health rollup (pods, deployments, statefulsets,
+daemonsets, replicasets, jobs, cronjobs) that surfaces `demo-broken`'s impact
+on the pod success rate, with the full workload table beneath it:
+
+![Headlamp workloads overview](docs/images/workloads.jpg)
+
+**Pods** - all 30 pods in the lab, including completed `heartbeat` CronJob
+runs in `demo-batch` and the `redis-0` StatefulSet pod:
+
+![Headlamp pods list](docs/images/pods.jpg)
+
+**Deployments** - `headlamp`, `radar`, and `skooner` themselves alongside the
+`demo` app tier (`frontend`, `backend`, `load-generator`) and cluster
+add-ons (`ebs-csi-controller`, `metrics-server`, `coredns`):
+
+![Headlamp deployments list](docs/images/deployments.jpg)
+
+**Services** - ClusterIPs and label selectors for all three dashboards plus
+the `demo` namespace's `frontend`/`backend`/`redis` services:
+
+![Headlamp services list](docs/images/services.jpg)
+
+**Endpoints** - resolved pod addresses backing each service:
+
+![Headlamp endpoints list](docs/images/endpoints.jpg)
+
+**Custom Resources** - CRDs installed by the VPC CNI / EKS networking
+add-ons (`ENIConfig`, `SecurityGroupPolicy`, `ClusterNetworkPolicy`, etc.),
+not anything this lab defines itself:
+
+![Headlamp custom resources list](docs/images/custom-resources.jpg)
+
+**Service Accounts** - one per workload, plus the `default` SA Kubernetes
+creates in every namespace:
+
+![Headlamp service accounts list](docs/images/service-accounts.jpg)
+
+**Roles & ClusterRoles** - EBS CSI, CoreDNS, metrics-server, and VPC CNI
+system roles. The `cluster-admin` ClusterRole each dashboard binds to (see
+[RBAC scope](#rbac-scope)) doesn't show up as its own entry here since it's
+built into every cluster, not something this lab creates:
+
+![Headlamp roles list](docs/images/roles.jpg)
+
+**Pod detail: `redis-0`** - labels, the owning `StatefulSet`, node
+placement, and the default `NoExecute` tolerations Kubernetes adds
+automatically (300s grace period before eviction on node loss):
+
+![Headlamp redis-0 pod detail panel](docs/images/redis-pod.jpg)
+
+**Namespace detail: `demo`** - no ResourceQuota or LimitRange set, and the
+five running pods (`redis-0`, `backend`, two `frontend` replicas,
+`load-generator`) with live CPU/memory:
+
+![Headlamp demo namespace detail panel](docs/images/namespace-pods.jpg)
+
+### Skooner and Radar
+
+_(coming soon)_
