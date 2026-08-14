@@ -60,7 +60,15 @@ after editing it with:
 
 ```bash
 npx @mermaid-js/mermaid-cli -i docs/images/architecture.mmd -o docs/images/architecture.svg -b white --scale 2
+sed -i '' 's/<svg id="my-svg" width="100%"/<svg id="my-svg" width="2172" height="2223"/' docs/images/architecture.svg
 ```
+
+The `sed` step gives the SVG an explicit intrinsic size - mermaid-cli
+otherwise emits `width="100%"` with no `height`, which renders fine
+embedded in this README (the surrounding column gives it a width to
+scale against) but collapses to a tiny fallback size when the file is
+opened directly on GitHub with no such container. Adjust the `2172`/`2223`
+values to match the new `viewBox` if the diagram's content changes size.
 
 ## Quick start
 
