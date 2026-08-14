@@ -53,62 +53,13 @@ architecture.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph target["target = aws | local (directory choice: envs/aws or envs/local)"]
-        direction TB
-    end
+![Architecture diagram: envs/aws provisions a VPC and EKS 1.36 cluster with an EBS CSI driver and metrics-server addon; envs/local uses Docker Desktop's built-in cluster with metrics-server via Helm. Both provide a cluster to the same set of namespaced workloads - Headlamp, Skooner, and Radar dashboards, the demo/demo-broken/demo-batch sample apps - which you reach via kubectl port-forward.](docs/images/architecture.svg)
 
-    subgraph aws_only["envs/aws only"]
-        vpc["VPC\n(terraform-aws-modules/vpc)\nsingle NAT gateway"]
-        eks["EKS 1.36\n(terraform-aws-modules/eks)\naccess entries, not aws-auth"]
-        nodes["Managed node group\nt3.medium SPOT, x86_64\ndesired=2 min=1 max=4"]
-        ebs["EBS CSI driver + IRSA\ngp3 default StorageClass"]
-        msaws["metrics-server\n(EKS-managed addon)"]
-        vpc --> eks --> nodes
-        eks --> ebs
-        eks --> msaws
-    end
+Source: [`docs/images/architecture.mmd`](docs/images/architecture.mmd). Regenerate
+after editing it with:
 
-    subgraph local_only["envs/local only"]
-        dd["Docker Desktop\ndocker-desktop context\nhostpath default StorageClass"]
-        mslocal["metrics-server\n(Helm, --kubelet-insecure-tls)"]
-    end
-
-    subgraph shared["Identical on both targets"]
-        direction LR
-        headlamp["Headlamp\nns: headlamp\nhelm, cluster-admin"]
-        skooner["Skooner\nns: skooner\nvendored manifest, cluster-admin"]
-        radar["Radar\nns: radar\nhelm, cluster-admin, auth=none"]
-
-        subgraph demo["ns: demo"]
-            frontend["podinfo frontend\n+ HPA"]
-            backend["podinfo backend"]
-            loadgen["load-generator"]
-            redis["redis StatefulSet\n+ PVC"]
-            frontend -->|"--backend-url"| backend
-            loadgen -->|traffic| frontend
-        end
-
-        subgraph broken["ns: demo-broken\n(var.enable_chaos_workloads)"]
-            crash["CrashLoopBackOff pod"]
-            pull["ImagePullBackOff pod"]
-            pending["unschedulable pod"]
-            audit["no-limits, :latest pod"]
-        end
-
-        subgraph batch["ns: demo-batch"]
-            cron["CronJob (2m)"]
-            job["one-shot Job"]
-        end
-    end
-
-    aws_only -.provides cluster.-> shared
-    local_only -.provides cluster.-> shared
-
-    you(("you\nkubectl port-forward")) --> headlamp
-    you --> skooner
-    you --> radar
+```bash
+npx @mermaid-js/mermaid-cli -i docs/images/architecture.mmd -o docs/images/architecture.svg -b white --scale 2
 ```
 
 ## Quick start
