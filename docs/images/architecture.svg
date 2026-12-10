@@ -1,174 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1040" viewBox="0 0 1300 1040" role="img" aria-labelledby="title desc">
-  <title id="title">eks-k8s-dashboards-lab architecture</title>
-  <desc id="desc">envs/aws provisions a VPC and EKS 1.36 cluster with a managed node group, EBS CSI driver and metrics-server addon; envs/local uses Docker Desktop's built-in cluster with metrics-server via Helm. Both provide a cluster to the same namespaced workloads: the demo, demo-broken and demo-batch sample apps and the Headlamp, Skooner and Radar dashboards, which you reach via kubectl port-forward.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1060" width="1300" height="1060" role="img" aria-label="envs/aws provisions a VPC and EKS 1.36 cluster with a managed node group, EBS CSI driver and metrics-server addon; envs/local uses Docker Desktop's built-in cluster with metrics-server via Helm. Both provide a cluster to the same namespaced workloads: the demo, demo-broken and demo-batch sample apps and the Headlamp, Skooner and Radar dashboards, which you reach via kubectl port-forward." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#5C7A99"/>
-    </marker>
-    <marker id="arrow-aws" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#C2701F"/>
-    </marker>
-    <marker id="arrow-local" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#2471A3"/>
-    </marker>
-    <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
-      .node { fill: #E6EEF7; stroke: #5C7A99; stroke-width: 1.5; }
-      .cluster { fill: #F0F2F5; stroke: #8A97A6; stroke-width: 1.5; }
-      .ns { fill: #FFFFFF; stroke: #8A97A6; stroke-width: 1.5; }
-      .n { font-size: 14px; }
-      .c { font-size: 17px; }
-      .s { font-size: 14px; }
-      .e { font-size: 13px; fill: #3d556e; }
-      .edge { fill: none; stroke: #5C7A99; stroke-width: 2; marker-end: url(#arrow); }
-      .dash { stroke-dasharray: 7 5; }
-      /* envs/aws: orange */
-      .cluster.aws { fill: #FFF6EB; stroke: #D9822B; }
-      .node.aws { fill: #FFE3BF; stroke: #C2701F; }
-      .aws-edge { stroke: #C2701F; marker-end: url(#arrow-aws); }
-      /* envs/local: blue */
-      .cluster.local { fill: #EDF5FC; stroke: #2E86C1; }
-      .node.local { fill: #CFE6F8; stroke: #2471A3; }
-      .local-edge { stroke: #2471A3; marker-end: url(#arrow-local); }
-      /* shared workloads: green; chaos pods: red; dashboards: purple */
-      .cluster.shared { fill: #F0F7F1; stroke: #5E9E6E; }
-      .node.app { fill: #DDEFE0; stroke: #4E8A5E; }
-      .node.broken { fill: #FBE1E1; stroke: #C0504D; }
-      .node.dash-ui { fill: #ECE4F7; stroke: #7A62A8; }
-      .node.you { fill: #F0F2F5; stroke: #5C7A99; }
-    </style>
+    <marker id="a-aws" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bc4c00"/></marker>
+    <marker id="a-local" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6feb"/></marker>
+    <marker id="a-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    <marker id="a-req" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9480f"/></marker>
   </defs>
 
-  <rect width="1300" height="1040" fill="#FFFFFF"/>
-
-  <!-- target selector -->
-  <rect class="cluster" x="20" y="20" width="1260" height="64" rx="8" stroke-dasharray="6 4"/>
-  <text x="650" y="46" style="font-size:18px">target = <tspan fill="#B8621B">aws</tspan> | <tspan fill="#1F6FA8">local</tspan></text>
-  <text x="650" y="70" class="s">(directory choice: envs/aws or envs/local)</text>
+  <rect x="0" y="0" width="1300" height="1060" fill="#ffffff"/>
+  <text x="20" y="38" font-size="22" font-weight="700">eks-k8s-dashboards-lab</text>
+  <text x="20" y="62" font-size="13" fill="#57606a">Three Kubernetes dashboards side by side on one cluster.</text>
+  <text x="20" y="80" font-size="13" fill="#57606a">Pick a target; everything in the green box is identical on both.</text>
+  <rect x="860" y="18" width="420" height="64" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-dasharray="4 3"/>
+  <text x="1070" y="44" text-anchor="middle" font-size="17" font-weight="700">target = <tspan fill="#bc4c00">aws</tspan> | <tspan fill="#1f6feb">local</tspan></text>
+  <text x="1070" y="66" text-anchor="middle" font-size="12" fill="#57606a">directory choice: envs/aws or envs/local</text>
 
   <!-- envs/aws only -->
-  <rect class="cluster aws" x="20" y="110" width="850" height="290" rx="8"/>
-  <text x="445" y="138" class="c">envs/aws only</text>
-
-  <rect class="node aws" x="40" y="160" width="250" height="80" rx="6"/>
-  <text class="n" x="165" y="185">VPC</text>
-  <text class="n" x="165" y="205">(terraform-aws-modules/vpc)</text>
-  <text class="n" x="165" y="225">single NAT gateway</text>
-
-  <rect class="node aws" x="320" y="160" width="250" height="80" rx="6"/>
-  <text class="n" x="445" y="185">EKS 1.36</text>
-  <text class="n" x="445" y="205">(terraform-aws-modules/eks)</text>
-  <text class="n" x="445" y="225">access entries, not aws-auth</text>
-
-  <rect class="node aws" x="600" y="160" width="250" height="80" rx="6"/>
-  <text class="n" x="725" y="185">Managed node group</text>
-  <text class="n" x="725" y="205">t3.medium SPOT, x86_64</text>
-  <text class="n" x="725" y="225">desired=2 min=1 max=4</text>
-
-  <rect class="node aws" x="200" y="300" width="240" height="70" rx="6"/>
-  <text class="n" x="320" y="330">EBS CSI driver + IRSA</text>
-  <text class="n" x="320" y="350">gp3 default StorageClass</text>
-
-  <rect class="node aws" x="470" y="300" width="240" height="70" rx="6"/>
-  <text class="n" x="590" y="330">metrics-server</text>
-  <text class="n" x="590" y="350">(EKS-managed addon)</text>
-
-  <path class="edge" d="M290,200 H320"/>
-  <path class="edge" d="M570,200 H600"/>
-  <path class="edge" d="M445,240 V270 H320 V300"/>
-  <path class="edge" d="M445,270 H590 V300"/>
+  <rect x="20" y="110" width="850" height="290" rx="10" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="36" y="136" font-size="16" font-weight="700">envs/aws only</text>
+  <text x="36" y="154" font-size="12" fill="#57606a">Terraform, paid AWS resources</text>
+  <rect x="40" y="170" width="250" height="80" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="165.0" y="197.0" text-anchor="middle" font-size="14" font-weight="600">VPC</text>
+  <text x="165.0" y="215.0" text-anchor="middle" font-size="12" fill="#57606a">terraform-aws-modules/vpc</text>
+  <text x="165.0" y="233.0" text-anchor="middle" font-size="12" fill="#57606a">single NAT gateway</text>
+  <rect x="320" y="170" width="250" height="80" rx="6" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="445.0" y="197.0" text-anchor="middle" font-size="14" font-weight="600">EKS 1.36</text>
+  <text x="445.0" y="215.0" text-anchor="middle" font-size="12" fill="#57606a">terraform-aws-modules/eks</text>
+  <text x="445.0" y="233.0" text-anchor="middle" font-size="12" fill="#57606a">access entries, not aws-auth</text>
+  <rect x="600" y="170" width="250" height="80" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="725.0" y="197.0" text-anchor="middle" font-size="14" font-weight="600">Managed node group</text>
+  <text x="725.0" y="215.0" text-anchor="middle" font-size="12" fill="#57606a">t3.medium SPOT, x86_64</text>
+  <text x="725.0" y="233.0" text-anchor="middle" font-size="12" fill="#57606a">desired=2 min=1 max=4</text>
+  <rect x="200" y="305" width="240" height="70" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="320.0" y="336.0" text-anchor="middle" font-size="14" font-weight="600">EBS CSI driver + IRSA</text>
+  <text x="320.0" y="354.0" text-anchor="middle" font-size="12" fill="#57606a">gp3 default StorageClass</text>
+  <rect x="470" y="305" width="240" height="70" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="590.0" y="336.0" text-anchor="middle" font-size="14" font-weight="600">metrics-server</text>
+  <text x="590.0" y="354.0" text-anchor="middle" font-size="12" fill="#57606a">EKS-managed addon</text>
+  <path d="M290,210 H318" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a-dim)"/>
+  <path d="M570,210 H598" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a-dim)"/>
+  <path d="M445,250 V278 H320 V303" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a-dim)"/>
+  <path d="M445,278 H590 V303" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a-dim)"/>
 
   <!-- envs/local only -->
-  <rect class="cluster local" x="900" y="110" width="380" height="290" rx="8"/>
-  <text x="1090" y="138" class="c">envs/local only</text>
+  <rect x="900" y="110" width="380" height="290" rx="10" fill="#eef4ff" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="916" y="136" font-size="16" font-weight="700">envs/local only</text>
+  <text x="916" y="154" font-size="12" fill="#57606a">Terraform, free, on your laptop</text>
+  <rect x="930" y="170" width="320" height="80" rx="6" fill="#ffffff" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="1090.0" y="197.0" text-anchor="middle" font-size="14" font-weight="600">Docker Desktop</text>
+  <text x="1090.0" y="215.0" text-anchor="middle" font-size="12" fill="#57606a">docker-desktop context</text>
+  <text x="1090.0" y="233.0" text-anchor="middle" font-size="12" fill="#57606a">hostpath default StorageClass</text>
+  <rect x="930" y="305" width="320" height="70" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="1090.0" y="336.0" text-anchor="middle" font-size="14" font-weight="600">metrics-server</text>
+  <text x="1090.0" y="354.0" text-anchor="middle" font-size="12" fill="#57606a">Helm, --kubelet-insecure-tls</text>
 
-  <rect class="node local" x="930" y="160" width="320" height="80" rx="6"/>
-  <text class="n" x="1090" y="185">Docker Desktop</text>
-  <text class="n" x="1090" y="205">docker-desktop context</text>
-  <text class="n" x="1090" y="225">hostpath default StorageClass</text>
-
-  <rect class="node local" x="930" y="300" width="320" height="70" rx="6"/>
-  <text class="n" x="1090" y="330">metrics-server</text>
-  <text class="n" x="1090" y="350">(Helm, --kubelet-insecure-tls)</text>
-
-  <!-- provides cluster -->
-  <path class="edge dash aws-edge" d="M445,400 V460"/>
-  <text class="e" x="455" y="435" style="text-anchor:start">provides cluster</text>
-  <path class="edge dash local-edge" d="M1090,400 V460"/>
-  <text class="e" x="1100" y="435" style="text-anchor:start">provides cluster</text>
+  <path d="M445,400 V462" fill="none" stroke="#bc4c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-aws)"/>
+  <text x="455" y="436" font-size="12" font-weight="600" fill="#bc4c00">provides cluster</text>
+  <path d="M1090,400 V462" fill="none" stroke="#1f6feb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-local)"/>
+  <text x="1100" y="436" font-size="12" font-weight="600" fill="#1f6feb">provides cluster</text>
 
   <!-- identical on both targets -->
-  <rect class="cluster shared" x="20" y="460" width="1260" height="440" rx="8"/>
-  <text x="650" y="488" class="c">Identical on both targets</text>
-
+  <rect x="20" y="464" width="1260" height="446" rx="10" fill="#eefbf0" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="36" y="490" font-size="16" font-weight="700">Identical on both targets</text>
+  <text x="36" y="508" font-size="12" fill="#57606a">modules/ applied to whichever cluster the target provides</text>
   <!-- ns: demo -->
-  <rect class="ns" x="45" y="505" width="460" height="255" rx="8"/>
-  <text x="275" y="530" class="c">ns: demo</text>
-
-  <rect class="node app" x="70" y="555" width="170" height="60" rx="6"/>
-  <text class="n" x="155" y="590">load-generator</text>
-
-  <rect class="node app" x="310" y="555" width="170" height="60" rx="6"/>
-  <text class="n" x="395" y="580">podinfo frontend</text>
-  <text class="n" x="395" y="600">+ HPA</text>
-
-  <rect class="node app" x="70" y="675" width="170" height="60" rx="6"/>
-  <text class="n" x="155" y="700">redis StatefulSet</text>
-  <text class="n" x="155" y="720">+ PVC</text>
-
-  <rect class="node app" x="310" y="675" width="170" height="60" rx="6"/>
-  <text class="n" x="395" y="710">podinfo backend</text>
-
-  <path class="edge" d="M240,585 H310"/>
-  <text class="e" x="275" y="572">traffic</text>
-  <path class="edge" d="M395,615 V675"/>
-  <text class="e" x="405" y="650" style="text-anchor:start">--backend-url</text>
-
+  <rect x="45" y="520" width="460" height="250" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="61" y="546" font-size="16" font-weight="700">ns: demo</text>
+  <text x="61" y="564" font-size="12" fill="#57606a">sample app the dashboards inspect</text>
+  <rect x="70" y="590" width="170" height="56" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="155.0" y="623.0" text-anchor="middle" font-size="14" font-weight="600">load-generator</text>
+  <rect x="310" y="590" width="170" height="56" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="395.0" y="614.0" text-anchor="middle" font-size="14" font-weight="600">podinfo frontend</text>
+  <text x="395.0" y="632.0" text-anchor="middle" font-size="12" fill="#57606a">+ HPA</text>
+  <rect x="70" y="696" width="170" height="56" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="155.0" y="720.0" text-anchor="middle" font-size="14" font-weight="600">redis StatefulSet</text>
+  <text x="155.0" y="738.0" text-anchor="middle" font-size="12" fill="#57606a">+ PVC</text>
+  <rect x="310" y="696" width="170" height="56" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="395.0" y="729.0" text-anchor="middle" font-size="14" font-weight="600">podinfo backend</text>
+  <path d="M240,618 H308" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a-dim)"/>
+  <text x="274" y="610" text-anchor="middle" font-size="11" fill="#57606a">traffic</text>
+  <path d="M395,646 V694" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a-dim)"/>
+  <text x="405" y="674" font-size="11" fill="#57606a">--backend-url</text>
   <!-- ns: demo-broken -->
-  <rect class="ns" x="530" y="505" width="360" height="255" rx="8"/>
-  <text x="710" y="528" class="c">ns: demo-broken</text>
-  <text x="710" y="548" class="s">(var.enable_chaos_workloads)</text>
-
-  <rect class="node broken" x="555" y="565" width="310" height="36" rx="6"/>
-  <text class="n" x="710" y="588">CrashLoopBackOff pod</text>
-  <rect class="node broken" x="555" y="611" width="310" height="36" rx="6"/>
-  <text class="n" x="710" y="634">ImagePullBackOff pod</text>
-  <rect class="node broken" x="555" y="657" width="310" height="36" rx="6"/>
-  <text class="n" x="710" y="680">unschedulable pod</text>
-  <rect class="node broken" x="555" y="703" width="310" height="36" rx="6"/>
-  <text class="n" x="710" y="726">no-limits, :latest pod</text>
-
+  <rect x="530" y="520" width="360" height="250" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="546" y="546" font-size="16" font-weight="700">ns: demo-broken</text>
+  <text x="546" y="564" font-size="12" fill="#57606a">var.enable_chaos_workloads</text>
+  <rect x="555" y="580" width="310" height="36" rx="6" fill="#ffffff" stroke="#cf222e" stroke-width="1.2"/>
+  <text x="710.0" y="603.0" text-anchor="middle" font-size="14" font-weight="600">CrashLoopBackOff pod</text>
+  <rect x="555" y="626" width="310" height="36" rx="6" fill="#ffffff" stroke="#cf222e" stroke-width="1.2"/>
+  <text x="710.0" y="649.0" text-anchor="middle" font-size="14" font-weight="600">ImagePullBackOff pod</text>
+  <rect x="555" y="672" width="310" height="36" rx="6" fill="#ffffff" stroke="#cf222e" stroke-width="1.2"/>
+  <text x="710.0" y="695.0" text-anchor="middle" font-size="14" font-weight="600">unschedulable pod</text>
+  <rect x="555" y="718" width="310" height="36" rx="6" fill="#ffffff" stroke="#cf222e" stroke-width="1.2"/>
+  <text x="710.0" y="741.0" text-anchor="middle" font-size="14" font-weight="600">no-limits, :latest pod</text>
   <!-- ns: demo-batch -->
-  <rect class="ns" x="915" y="505" width="340" height="255" rx="8"/>
-  <text x="1085" y="530" class="c">ns: demo-batch</text>
-
-  <rect class="node app" x="945" y="555" width="280" height="40" rx="6"/>
-  <text class="n" x="1085" y="580">CronJob (2m)</text>
-  <rect class="node app" x="945" y="610" width="280" height="40" rx="6"/>
-  <text class="n" x="1085" y="635">one-shot Job</text>
-
+  <rect x="915" y="520" width="340" height="250" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="931" y="546" font-size="16" font-weight="700">ns: demo-batch</text>
+  <text x="931" y="564" font-size="12" fill="#57606a">scheduled and one-off work</text>
+  <rect x="945" y="580" width="280" height="40" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="1085.0" y="605.0" text-anchor="middle" font-size="14" font-weight="600">CronJob (2m)</text>
+  <rect x="945" y="634" width="280" height="40" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.2"/>
+  <text x="1085.0" y="659.0" text-anchor="middle" font-size="14" font-weight="600">one-shot Job</text>
   <!-- dashboards -->
-  <rect class="node dash-ui" x="70" y="785" width="340" height="80" rx="6"/>
-  <text class="n" x="240" y="810">Headlamp</text>
-  <text class="n" x="240" y="830">ns: headlamp</text>
-  <text class="n" x="240" y="850">helm, cluster-admin</text>
-
-  <rect class="node dash-ui" x="480" y="785" width="340" height="80" rx="6"/>
-  <text class="n" x="650" y="810">Skooner</text>
-  <text class="n" x="650" y="830">ns: skooner</text>
-  <text class="n" x="650" y="850">vendored manifest, cluster-admin</text>
-
-  <rect class="node dash-ui" x="890" y="785" width="340" height="80" rx="6"/>
-  <text class="n" x="1060" y="810">Radar</text>
-  <text class="n" x="1060" y="830">ns: radar</text>
-  <text class="n" x="1060" y="850">helm, cluster-admin, auth=none</text>
+  <rect x="70" y="795" width="340" height="80" rx="6" fill="#ffffff" stroke="#8250df" stroke-width="1.8"/>
+  <text x="240.0" y="822.0" text-anchor="middle" font-size="14" font-weight="600">Headlamp</text>
+  <text x="240.0" y="840.0" text-anchor="middle" font-size="12" fill="#57606a">ns: headlamp</text>
+  <text x="240.0" y="858.0" text-anchor="middle" font-size="12" fill="#57606a">helm, cluster-admin</text>
+  <rect x="480" y="795" width="340" height="80" rx="6" fill="#ffffff" stroke="#8250df" stroke-width="1.8"/>
+  <text x="650.0" y="822.0" text-anchor="middle" font-size="14" font-weight="600">Skooner</text>
+  <text x="650.0" y="840.0" text-anchor="middle" font-size="12" fill="#57606a">ns: skooner</text>
+  <text x="650.0" y="858.0" text-anchor="middle" font-size="12" fill="#57606a">vendored manifest, cluster-admin</text>
+  <rect x="890" y="795" width="340" height="80" rx="6" fill="#ffffff" stroke="#8250df" stroke-width="1.8"/>
+  <text x="1060.0" y="822.0" text-anchor="middle" font-size="14" font-weight="600">Radar</text>
+  <text x="1060.0" y="840.0" text-anchor="middle" font-size="12" fill="#57606a">ns: radar</text>
+  <text x="1060.0" y="858.0" text-anchor="middle" font-size="12" fill="#57606a">helm, cluster-admin, auth=none</text>
 
   <!-- you -->
-  <ellipse class="node you" cx="650" cy="975" rx="130" ry="42"/>
-  <text class="c" x="650" y="970">you</text>
-  <text class="n" x="650" y="992">kubectl port-forward</text>
-
-  <path class="edge" d="M650,933 V865"/>
-  <path class="edge" d="M520,975 H240 V865"/>
-  <path class="edge" d="M780,975 H1060 V865"/>
+  <ellipse cx="650" cy="990" rx="130" ry="42" fill="#ffffff" stroke="#d9480f" stroke-width="1.8"/>
+  <text x="650" y="985" text-anchor="middle" font-size="16" font-weight="700">you</text>
+  <text x="650" y="1006" text-anchor="middle" font-size="12" fill="#57606a">kubectl port-forward</text>
+  <path d="M650,948 V877" fill="none" stroke="#d9480f" stroke-width="1.8" marker-end="url(#a-req)"/>
+  <path d="M520,990 H240 V877" fill="none" stroke="#d9480f" stroke-width="1.8" marker-end="url(#a-req)"/>
+  <path d="M780,990 H1060 V877" fill="none" stroke="#d9480f" stroke-width="1.8" marker-end="url(#a-req)"/>
 </svg>
