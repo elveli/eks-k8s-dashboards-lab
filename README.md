@@ -55,20 +55,9 @@ architecture.
 
 ![Architecture diagram: envs/aws provisions a VPC and EKS 1.36 cluster with an EBS CSI driver and metrics-server addon; envs/local uses Docker Desktop's built-in cluster with metrics-server via Helm. Both provide a cluster to the same set of namespaced workloads - Headlamp, Skooner, and Radar dashboards, the demo/demo-broken/demo-batch sample apps - which you reach via kubectl port-forward.](docs/images/architecture.svg)
 
-Source: [`docs/images/architecture.mmd`](docs/images/architecture.mmd). Regenerate
-after editing it with:
-
-```bash
-npx @mermaid-js/mermaid-cli -i docs/images/architecture.mmd -o docs/images/architecture.svg -b white --scale 2
-sed -i '' 's/<svg id="my-svg" width="100%"/<svg id="my-svg" width="2172" height="2223"/' docs/images/architecture.svg
-```
-
-The `sed` step gives the SVG an explicit intrinsic size - mermaid-cli
-otherwise emits `width="100%"` with no `height`, which renders fine
-embedded in this README (the surrounding column gives it a width to
-scale against) but collapses to a tiny fallback size when the file is
-opened directly on GitHub with no such container. Adjust the `2172`/`2223`
-values to match the new `viewBox` if the diagram's content changes size.
+The diagram is hand-written SVG (native `<text>`, no `foreignObject`), so it
+renders the same everywhere. Edit
+[`docs/images/architecture.svg`](docs/images/architecture.svg) directly.
 
 ## Quick start
 
